@@ -1053,19 +1053,24 @@ l = m.lamina("Opción 2: ser voraz", "Tomar primero lo que más vale por kilo, m
     "Comida (quedan 2 kg), la Chamarra (3 kg) ya no cabe. Total 16, y la mejor era 22. Lo que parecía la mejor "
     "decisión al principio (el agua) le quitó el lugar a la mejor combinación. Ser voraz es rápido, pero aquí no "
     "da la respuesta correcta."))
-cols = [("Objeto", 1.6), ("Valor por kilo", 1.9), ("¿Lo toma?", 2.6)]
+cols = [("Objeto", 1.15), ("Pesa", 0.8), ("Vale", 0.95), ("Puntos por kilo", 1.6), ("¿Lo toma?", 1.6)]
 x0, y0 = 0.55, 1.6
-encabezados(l.shapes, x0, y0, cols)
-pasos_v = [("Agua", "6 / 1 = 6", "Sí · quedan 4 kg", True), ("Comida", "10 / 2 = 5", "Sí · quedan 2 kg", True),
-           ("Chamarra", "12 / 3 = 4", "No cabe (3 > 2)", False)]
-for k, (n, r, d, ok) in enumerate(pasos_v):
+encabezados(l.shapes, x0, y0, cols, tam=11.5)
+pasos_v = [("Agua", "1 kg", "6 pts", "6 ÷ 1 = 6", "Sí · quedan 4 kg", True),
+           ("Comida", "2 kg", "10 pts", "10 ÷ 2 = 5", "Sí · quedan 2 kg", True),
+           ("Chamarra", "3 kg", "12 pts", "12 ÷ 3 = 4", "No cabe (3 > 2)", False)]
+for k, (n, kg, pts, r, d, ok) in enumerate(pasos_v):
     g = m.grupo(l)
-    y = y0 + 0.4 + k * 0.55
-    celda(g.shapes, x0, y, 1.6, 0.55, n, 14, MARINO, BLANCO, True)
-    celda(g.shapes, x0 + 1.6, y, 1.9, 0.55, r, 14, MARINO, BLANCO, mono=True)
-    celda(g.shapes, x0 + 3.5, y, 2.6, 0.55, d, 13, VERDE if ok else ROJO, VERDE_CL if ok else ROJO_CL, True)
+    y = y0 + 0.4 + k * 0.6
+    celda(g.shapes, x0, y, 1.15, 0.6, n, 13.5, MARINO, BLANCO, True)
+    celda(g.shapes, x0 + 1.15, y, 0.8, 0.6, kg, 13, MARINO, BLANCO)
+    celda(g.shapes, x0 + 1.95, y, 0.95, 0.6, pts, 13, MARINO, BLANCO)
+    celda(g.shapes, x0 + 2.9, y, 1.6, 0.6, r, 13.5, AZUL_OSC, AZUL_CL, True)
+    celda(g.shapes, x0 + 4.5, y, 1.6, 0.6, d, 12, VERDE if ok else ROJO, VERDE_CL if ok else ROJO_CL, True)
     m.clic(l, g)
-clic_tarjeta(l, 0.55, 3.85, 6.1, 2.6, "Resultado: 16 puntos (la mejor era 22)", "Tomar el agua parecía lo mejor, "
+texto(l.shapes, 0.55, 3.88, 6.1, 0.3, "**Puntos por kilo** = lo que **vale** ÷ lo que **pesa**. Se toma primero el que "
+      "rinde más por cada kilo.", 12, TEXTO)
+clic_tarjeta(l, 0.55, 4.5, 6.1, 2.0, "Resultado: 16 puntos (la mejor era 22)", "Tomar el agua parecía lo mejor, "
              "pero le quitó el lugar a la mejor combinación (Comida + Chamarra).\n\nSer voraz es **rápido**, pero aquí "
              "**se equivoca**.", ROJO_CL, "FCA5A5", ROJO, 14)
 tam = tam_para(VORAZ, 5.9, 14)
@@ -1099,7 +1104,7 @@ for f, (_, peso, valor) in enumerate(OBJ, 1):
         con_ = valor + TABLA_PASOS[f - 1][c - peso] if peso <= c else None
         fila.append(con_ if con_ is not None and con_ > sin_ else sin_)
     TABLA_PASOS.append(fila)
-NOMBRES_FILA = ["(ninguno)", "+ Agua (1 kg, 6)", "+ Comida (2 kg, 10)", "+ Chamarra (3 kg, 12)"]
+NOMBRES_FILA = ["(ninguno)", "+ Agua (1 kg, 6 pts)", "+ Comida (2 kg, 10 pts)", "+ Chamarra (3 kg, 12 pts)"]
 X0T, Y0T, WL, WC, HF = 0.55, 1.55, 2.55, 0.72, 0.6
 CIERRES = ["Con sólo el Agua: en cuanto cabe (1 kg o más), vale **6**.",
            "Con 3 kg ya caben Agua + Comida: **16**. La casilla de 3 kg usó la de **1 kg** de arriba.",
@@ -1132,7 +1137,7 @@ for f, (nombre_obj, peso, valor) in enumerate(OBJ, 1):
         f"más lo mejor que cabía en los kilos que sobran, en la fila de arriba, marcada en verde). Se queda con la "
         f"mayor. " + " ".join(pasos_txt)))
     # La tabla: encabezado, filas ya llenas y la fila actual vacía
-    caja_texto(l.shapes, X0T, Y0T, WL, 0.42, "objetos \\ kilos", 12, BLANCO, MARINO, None, True, redondeo=0)
+    caja_texto(l.shapes, X0T, Y0T, WL, 0.42, "objetos ↓ · kilos →", 12, BLANCO, MARINO, None, True, redondeo=0)
     for c in range(CAP + 1):
         caja_texto(l.shapes, X0T + WL + c * WC, Y0T, WC, 0.42, str(c), 14, BLANCO, MARINO, None, True, redondeo=0)
     for ff in range(4):
@@ -1186,9 +1191,9 @@ l = m.lamina("Resumen: la tabla completa", "Columnas: kilos de la mochila (0 a 5
     "Fila 0: sin objetos, todo vale 0. Fila Agua: desde 1 kg cabe el agua: 6. Fila Comida: con 2 kg, 10 (sólo la "
     "comida); con 3 kg, comida + agua = 16. Fila Chamarra: con 5 kg, no llevarla da 16; llevarla da 12 + lo mejor "
     "con 2 kg en la fila de arriba (10) = 22. Gana 22. La respuesta está en la última casilla."))
-nombres_f = ["(ninguno)", "+ Agua (1 kg, 6)", "+ Comida (2 kg, 10)", "+ Chamarra (3 kg, 12)"]
+nombres_f = ["(ninguno)", "+ Agua (1 kg, 6 pts)", "+ Comida (2 kg, 10 pts)", "+ Chamarra (3 kg, 12 pts)"]
 x0, y0, wc = 0.55, 1.6, 0.95
-caja_texto(l.shapes, x0, y0, 2.9, 0.45, "objetos \\ kilos", 12, BLANCO, MARINO, None, True, redondeo=0)
+caja_texto(l.shapes, x0, y0, 2.9, 0.45, "objetos ↓ · kilos →", 12, BLANCO, MARINO, None, True, redondeo=0)
 for c in range(6):
     caja_texto(l.shapes, x0 + 2.9 + c * wc, y0, wc, 0.45, str(c), 14, BLANCO, MARINO, None, True, redondeo=0)
 celdas_tabla = {}
